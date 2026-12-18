@@ -9,7 +9,6 @@ import {
   Network,
   ScrollText,
   Sparkles,
-  Stamp,
   Trophy,
 } from "lucide-react";
 import {
@@ -19,7 +18,6 @@ import {
   useTransform,
 } from "motion/react";
 import {
-  useEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -201,49 +199,162 @@ function HistoryEmpiresMotif({
   reduced: boolean;
 }) {
   return (
-    <div className="mt-3 border border-gold/45 bg-ink/80 px-3 py-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span
-            className={`inline-flex h-6 w-6 shrink-0 items-center justify-center border border-gold bg-crimson/75 text-gold transition-transform duration-300 ${
-              hovered && !reduced ? "scale-105" : ""
-            }`}
-          >
-            <Crown className="h-3.5 w-3.5" />
-          </span>
-          <span className="font-mono text-[9.5px] font-bold tracking-[0.14em] text-gold uppercase">
-            IMPERIAL CONTINUITY RIBBON
-          </span>
-        </div>
-        <span className="font-mono text-[9px] text-cream/65 uppercase">
-          5 ERAS
-        </span>
+    <div className="mt-3 border border-gold/35 bg-ink/75 px-3 py-2.5">
+      <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-[9.5px] font-bold tracking-[0.14em] text-gold uppercase">
+        <span>FIVE EMPIRES · CONTINUITY AXIS</span>
+        <span className="text-cream/65">IMPERIAL ARCH</span>
       </div>
 
-      {/* Explicit WORLD_HISTORY_ERAS timeline ribbon directly below Hagia Sophia */}
+      <svg
+        viewBox="0 0 260 80"
+        aria-hidden="true"
+        className="h-[70px] w-full select-none"
+      >
+        {/* Framing hairline & baseline */}
+        <rect
+          x="4"
+          y="4"
+          width="252"
+          height="72"
+          fill="none"
+          stroke="#F5EFE4"
+          strokeOpacity="0.14"
+          strokeWidth="0.9"
+        />
+        <line
+          x1="12"
+          y1="66"
+          x2="248"
+          y2="66"
+          stroke="#D4AF5A"
+          strokeOpacity="0.45"
+          strokeWidth="1"
+        />
+
+        {/* Sweeping Antique Gold Imperial Continuity Arc connecting the 5 eras */}
+        <motion.path
+          d="M 26 24 Q 130 2, 234 24"
+          fill="none"
+          stroke="#D4AF5A"
+          strokeDasharray="3 3"
+          animate={reduced ? undefined : { strokeOpacity: hovered ? 0.9 : 0.42 }}
+          transition={{ duration: reduced ? 0.01 : 0.25 }}
+          strokeWidth="1.05"
+        />
+
+        {/* 1. Classical Greece: Parthenon Pediment & Doric Columns */}
+        <g stroke="#F5EFE4" strokeOpacity="0.82" fill="none" strokeWidth="0.95">
+          <polygon points="14,39 26,30 38,39" fill="#1C1818" stroke="#D4AF5A" />
+          <line x1="15" y1="41" x2="37" y2="41" stroke="#D4AF5A" strokeWidth="1" />
+          <line x1="17" y1="41" x2="17" y2="66" />
+          <line x1="23" y1="41" x2="23" y2="66" />
+          <line x1="29" y1="41" x2="29" y2="66" />
+          <line x1="35" y1="41" x2="35" y2="66" />
+          <line x1="13" y1="64" x2="39" y2="64" stroke="#D4AF5A" />
+          <circle cx="26" cy="24" r="1.8" fill="#D4AF5A" stroke="none" />
+        </g>
+
+        {/* 2. Rome: Triumphal Aqueduct Arch & Keystone */}
+        <g stroke="#F5EFE4" strokeOpacity="0.82" fill="none" strokeWidth="0.95">
+          <path d="M 63 66 L 63 37 L 89 37 L 89 66" fill="#1C1818" />
+          <path
+            d="M 69 66 L 69 51 A 7 7 0 0 1 83 51 L 83 66"
+            stroke="#D4AF5A"
+            strokeWidth="1.15"
+            fill="#121010"
+          />
+          <line x1="61" y1="36" x2="91" y2="36" stroke="#D4AF5A" strokeWidth="1.1" />
+          <polygon points="76,38 78,41 76,44 74,41" fill="#C8281E" stroke="#D4AF5A" strokeWidth="0.6" />
+          <circle cx="76" cy="14" r="1.8" fill="#D4AF5A" stroke="none" />
+        </g>
+
+        {/* 3. Byzantium: Centerpiece Hagia Sophia Dome & Minaret Spires */}
+        <motion.g
+          animate={reduced ? undefined : { y: hovered ? -2.5 : 0 }}
+          transition={
+            reduced
+              ? { duration: 0.01 }
+              : { type: "spring", stiffness: 220, damping: 20 }
+          }
+        >
+          {/* Radiant golden halo behind Hagia Sophia dome */}
+          <circle
+            cx="130"
+            cy="35"
+            r="24"
+            fill="#C8281E"
+            fillOpacity={hovered ? "0.22" : "0.12"}
+          />
+          {/* Flanking minarets / buttress piers */}
+          <rect x="103" y="29" width="3" height="37" fill="#1C1818" stroke="#D4AF5A" strokeWidth="0.7" />
+          <polygon points="103,29 104.5,22 106,29" fill="#D4AF5A" />
+          <rect x="154" y="29" width="3" height="37" fill="#1C1818" stroke="#D4AF5A" strokeWidth="0.7" />
+          <polygon points="154,29 155.5,22 157,29" fill="#D4AF5A" />
+          {/* Twin semi-domes */}
+          <path d="M 107 66 L 107 49 A 8 8 0 0 1 119 42 L 119 66 Z" fill="#4E1213" stroke="#D4AF5A" strokeWidth="0.85" />
+          <path d="M 141 66 L 141 42 A 8 8 0 0 1 153 49 L 153 66 Z" fill="#4E1213" stroke="#D4AF5A" strokeWidth="0.85" />
+          {/* Central pendentive dome + illuminated crimson drum */}
+          <path d="M 113 41 A 17 16 0 0 1 147 41 Z" fill="#C8281E" stroke="#D4AF5A" strokeWidth="1.2" />
+          <rect x="112" y="41" width="36" height="25" fill="#1C1818" stroke="#D4AF5A" strokeWidth="0.95" />
+          <line x1="120" y1="45" x2="120" y2="51" stroke="#FAF7F0" strokeOpacity="0.65" strokeWidth="0.9" />
+          <line x1="126" y1="45" x2="126" y2="51" stroke="#FAF7F0" strokeOpacity="0.65" strokeWidth="0.9" />
+          <line x1="130" y1="45" x2="130" y2="51" stroke="#D4AF5A" strokeWidth="0.95" />
+          <line x1="134" y1="45" x2="134" y2="51" stroke="#FAF7F0" strokeOpacity="0.65" strokeWidth="0.9" />
+          <line x1="140" y1="45" x2="140" y2="51" stroke="#FAF7F0" strokeOpacity="0.65" strokeWidth="0.9" />
+          {/* Imperial dome finial + apex diamond */}
+          <line x1="130" y1="16" x2="130" y2="25" stroke="#D4AF5A" strokeWidth="1.2" />
+          <line x1="127" y1="19" x2="133" y2="19" stroke="#D4AF5A" strokeWidth="1.1" />
+          <circle cx="130" cy="11" r="2.2" fill="#D4AF5A" />
+        </motion.g>
+
+        {/* 4. India: Curvilinear Shikhara Spire & Chakra Motif */}
+        <g stroke="#F5EFE4" strokeOpacity="0.82" fill="none" strokeWidth="0.95">
+          <path
+            d="M 173 66 L 176 44 Q 184 25 192 44 L 195 66 Z"
+            fill="#1C1818"
+            stroke="#D4AF5A"
+          />
+          <line x1="177" y1="54" x2="191" y2="54" stroke="#D4AF5A" strokeOpacity="0.55" strokeWidth="0.7" />
+          <line x1="179" y1="46" x2="189" y2="46" stroke="#D4AF5A" strokeOpacity="0.55" strokeWidth="0.7" />
+          <circle cx="184" cy="31" r="2.5" fill="#C8281E" stroke="#D4AF5A" strokeWidth="0.8" />
+          <line x1="184" y1="24" x2="184" y2="28" stroke="#D4AF5A" strokeWidth="1" />
+          <circle cx="184" cy="14" r="1.8" fill="#D4AF5A" stroke="none" />
+        </g>
+
+        {/* 5. America: Neoclassical Rotunda Dome & Compass Star */}
+        <g stroke="#F5EFE4" strokeOpacity="0.82" fill="none" strokeWidth="0.95">
+          <path d="M 223 47 A 11 11 0 0 1 245 47 Z" fill="#1C1818" stroke="#D4AF5A" />
+          <line x1="234" y1="30" x2="234" y2="36" stroke="#D4AF5A" strokeWidth="1" />
+          <rect x="220" y="47" width="28" height="19" fill="#1C1818" />
+          <line x1="224" y1="47" x2="224" y2="66" />
+          <line x1="230" y1="47" x2="230" y2="66" />
+          <line x1="238" y1="47" x2="238" y2="66" />
+          <line x1="244" y1="47" x2="244" y2="66" />
+          <circle cx="234" cy="24" r="1.8" fill="#D4AF5A" stroke="none" />
+        </g>
+      </svg>
+
+      {/* Clean horizontal WORLD_HISTORY_ERAS bar */}
       <div
         aria-label="World History Eras timeline"
-        className="mt-2.5 flex flex-wrap items-center gap-1.5"
+        className="mt-1.5 flex flex-wrap items-center gap-1 font-mono text-[9px] font-bold"
       >
         {WORLD_HISTORY_ERAS.map((era, index) => {
           const isByzantium = era === "BYZANTIUM";
           return (
-            <div key={era} className="inline-flex items-center gap-1.5">
+            <div key={era} className="inline-flex items-center gap-1">
               <span
-                className={`border px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-[0.08em] uppercase transition-colors ${
+                className={`border px-1.5 py-0.5 tracking-[0.06em] uppercase ${
                   isByzantium
-                    ? "border-gold bg-crimson/85 text-ivory shadow-[0_0_0_1px_rgba(212,175,90,0.35)]"
+                    ? "border-gold bg-crimson/85 text-ivory"
                     : "border-gold/35 bg-charcoal/90 text-cream/90"
                 }`}
               >
                 {era}
               </span>
               {index < WORLD_HISTORY_ERAS.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-[10px] font-bold text-gold"
-                >
-                  →
+                <span aria-hidden="true" className="text-gold/80">
+                  ·
                 </span>
               )}
             </div>
@@ -391,7 +502,6 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
   const domeStageRef = useRef<HTMLDivElement | null>(null);
   const triptychRef = useRef<HTMLDivElement | null>(null);
   const palaceScatterRef = useRef<number>(0);
-  const hoverTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   const reduced = usePrefersReducedMotion();
   const isLaptop = useSyncExternalStore(
@@ -401,27 +511,10 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
   );
 
   const [shaderIdx, setShaderIdx] = useState(0);
-  const [sealPinned, setSealPinned] = useState<Record<string, boolean>>({});
-  const [sealHover, setSealHover] = useState<Record<string, boolean>>({});
   const [hoveredPlaqueId, setHoveredPlaqueId] = useState<string | null>(null);
   const [activeShoji, setActiveShoji] = useState<0 | 1 | 2>(0);
 
   const preset = HALFTONE_MODES[shaderIdx] ?? HALFTONE_MODES[0];
-
-  useEffect(() => {
-    const timers = hoverTimersRef.current;
-    return () => {
-      Object.values(timers).forEach(clearTimeout);
-    };
-  }, []);
-
-  const clearHoverTimer = (id: string) => {
-    const existing = hoverTimersRef.current[id];
-    if (existing) {
-      clearTimeout(existing);
-      delete hoverTimersRef.current[id];
-    }
-  };
 
   const handlePlaqueEnter = (
     id: string,
@@ -429,11 +522,6 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
   ) => {
     if (e.pointerType !== "mouse") return;
     setHoveredPlaqueId(id);
-    clearHoverTimer(id);
-    hoverTimersRef.current[id] = setTimeout(() => {
-      setSealHover((prev) => ({ ...prev, [id]: true }));
-      delete hoverTimersRef.current[id];
-    }, 140);
   };
 
   const handlePlaqueLeave = (
@@ -442,21 +530,6 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
   ) => {
     if (e.pointerType !== "mouse") return;
     setHoveredPlaqueId((curr) => (curr === id ? null : curr));
-    clearHoverTimer(id);
-    setSealHover((prev) => (prev[id] ? { ...prev, [id]: false } : prev));
-  };
-
-  const toggleSealPin = (id: string) => {
-    clearHoverTimer(id);
-    setSealPinned((prev) => {
-      const nextPinned = !prev[id];
-      if (!nextPinned) {
-        setSealHover((hoverState) =>
-          hoverState[id] ? { ...hoverState, [id]: false } : hoverState,
-        );
-      }
-      return { ...prev, [id]: nextPinned };
-    });
   };
 
   const cycleShader = () => {
@@ -675,9 +748,6 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
                 className="grid gap-5 py-4 md:grid-cols-2 lg:grid-cols-3 lg:py-8"
               >
                 {CULTURAL_LENSES.map((lens, idx) => {
-                  const isPinned = Boolean(sealPinned[lens.id]);
-                  const isHoveredSeal = Boolean(sealHover[lens.id]);
-                  const sealOpen = isHoveredSeal || isPinned;
                   const isCardHovered = hoveredPlaqueId === lens.id;
                   const LensIcon = LENS_ICONS[lens.sealKind];
                   const patternClass = PLAQUE_PATTERNS[lens.sealKind];
@@ -691,7 +761,7 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
                       style={
                         isLaptop && !reduced ? { y: colDrifts[idx] } : undefined
                       }
-                      className={`group relative flex min-w-0 flex-col justify-between overflow-hidden border bg-gradient-to-b from-ink/92 via-charcoal/90 to-oxblood/92 p-5 text-cream shadow-[0_18px_42px_rgba(18,16,16,0.52)] backdrop-blur-md transition-colors duration-200 hover:border-gold/90 sm:p-6 ${
+                      className={`group relative flex min-w-0 flex-col justify-between overflow-hidden border bg-gradient-to-b from-ink/92 via-charcoal/90 to-oxblood/92 p-5 text-cream shadow-[0_18px_42px_rgba(18,16,16,0.52)] backdrop-blur-md transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-gold/90 sm:p-6 ${
                         isHistory ? "border-gold/65" : "border-gold/45"
                       } ${idx === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
                     >
@@ -733,34 +803,9 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
                             </span>
                           </span>
 
-                          <ArchButton
-                            onClick={() => toggleSealPin(lens.id)}
-                            ariaExpanded={sealOpen}
-                            ariaPressed={isPinned}
-                            active={isPinned}
-                            variant={
-                              isPinned
-                                ? "crimson"
-                                : isHoveredSeal
-                                  ? "gold"
-                                  : "ink"
-                            }
-                            size="xs"
-                            title={
-                              isPinned
-                                ? "Unpin and close seal micro-diagram"
-                                : "Hover 140ms to preview or click to pin seal"
-                            }
-                          >
-                            <Stamp className="h-3 w-3 shrink-0" />
-                            <span>
-                              {isPinned
-                                ? "CLOSE SEAL"
-                                : isHoveredSeal
-                                  ? "PIN SEAL"
-                                  : "PRESS SEAL"}
-                            </span>
-                          </ArchButton>
+                          <span className="border border-gold/45 bg-ink/85 px-2 py-0.5 font-mono text-[9.5px] font-bold tracking-[0.12em] text-gold uppercase">
+                            FOLIO {lens.index}
+                          </span>
                         </div>
 
                         <h3 className="mt-3 font-serif text-2xl font-bold break-words text-cream sm:text-[1.65rem]">
@@ -794,119 +839,6 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
                         <p className="mt-3 text-xs leading-relaxed text-cream/88 sm:text-sm">
                           {lens.summary}
                         </p>
-
-                        {sealOpen && (
-                          <motion.div
-                            initial={reduced ? false : { height: 0 }}
-                            animate={{ height: "auto" }}
-                            transition={{
-                              duration: reduced ? 0.01 : 0.24,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className="mt-4 overflow-hidden border border-gold/55 bg-ink/95 p-3.5 text-cream"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <p className="font-mono text-[10px] font-bold tracking-wider text-gold uppercase">
-                                {lens.surpriseTitle}
-                              </p>
-                              <span className="font-mono text-[9px] text-cream/65 uppercase">
-                                {isPinned ? "PINNED" : "PREVIEW"}
-                              </span>
-                            </div>
-
-                            {lens.sealKind === "kafka" && (
-                              <svg
-                                viewBox="0 0 240 34"
-                                className="my-2 h-7 w-full"
-                                aria-hidden="true"
-                              >
-                                <motion.line
-                                  x1="14"
-                                  y1="17"
-                                  x2="226"
-                                  y2="17"
-                                  stroke="#D4AF5A"
-                                  strokeWidth="1.6"
-                                  initial={reduced ? false : { pathLength: 0 }}
-                                  animate={{ pathLength: 1 }}
-                                  transition={{ duration: reduced ? 0.01 : 0.5 }}
-                                />
-                                <circle cx="14" cy="17" r="3.5" fill="#C8281E" />
-                                <rect
-                                  x="116"
-                                  y="13"
-                                  width="8"
-                                  height="8"
-                                  fill="#D4AF5A"
-                                />
-                                <circle cx="226" cy="17" r="3.5" fill="#D4AF5A" />
-                              </svg>
-                            )}
-
-                            {lens.sealKind === "history" && (
-                              <svg
-                                viewBox="0 0 240 34"
-                                className="my-2 h-7 w-full"
-                                aria-hidden="true"
-                              >
-                                <line
-                                  x1="8"
-                                  y1="12"
-                                  x2="96"
-                                  y2="12"
-                                  stroke="#C8281E"
-                                  strokeWidth="1.5"
-                                  strokeDasharray="4 3"
-                                />
-                                <circle cx="96" cy="12" r="3" fill="#C8281E" />
-                                <motion.path
-                                  d="M 8 25 C 68 25, 130 25, 232 25"
-                                  fill="none"
-                                  stroke="#D4AF5A"
-                                  strokeWidth="2"
-                                  initial={reduced ? false : { pathLength: 0 }}
-                                  animate={{ pathLength: 1 }}
-                                  transition={{ duration: reduced ? 0.01 : 0.6 }}
-                                />
-                                <circle cx="232" cy="25" r="3.5" fill="#D4AF5A" />
-                              </svg>
-                            )}
-
-                            {lens.sealKind === "motion" && (
-                              <svg
-                                viewBox="0 0 240 38"
-                                className="my-2 h-8 w-full"
-                                aria-hidden="true"
-                              >
-                                <motion.path
-                                  d="M 10 30 C 48 6, 86 8, 230 6"
-                                  fill="none"
-                                  stroke="#C8281E"
-                                  strokeWidth="2.2"
-                                  initial={reduced ? false : { pathLength: 0 }}
-                                  animate={{ pathLength: 1 }}
-                                  transition={{ duration: reduced ? 0.01 : 0.5 }}
-                                />
-                                <path
-                                  d="M 12 32 L 228 8"
-                                  stroke="#D4AF5A"
-                                  strokeWidth="1"
-                                  strokeDasharray="3 3"
-                                  opacity="0.7"
-                                />
-                              </svg>
-                            )}
-
-                            <ul className="mt-2 space-y-1 font-mono text-[10.5px] text-cream/90">
-                              {lens.surpriseSteps.map((step) => (
-                                <li key={step} className="flex items-start gap-1.5">
-                                  <span className="mt-1 h-1 w-1 shrink-0 bg-gold" />
-                                  <span>{step}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </motion.div>
-                        )}
                       </div>
 
                       {lens.sealKind === "kafka" ? (

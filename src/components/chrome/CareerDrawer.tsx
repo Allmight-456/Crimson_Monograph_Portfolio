@@ -54,6 +54,37 @@ function GoldCorners() {
   );
 }
 
+function RubricBullet({
+  bullet,
+  accentClass = "text-crimson",
+}: {
+  bullet: string;
+  accentClass?: string;
+}) {
+  const sepIdx = bullet.indexOf(" — ");
+  if (sepIdx === -1) {
+    return (
+      <span className="font-serif text-[16px] leading-[1.36] text-ink/90">
+        {bullet}
+      </span>
+    );
+  }
+  const rubric = bullet.slice(0, sepIdx);
+  const body = bullet.slice(sepIdx + 3);
+  return (
+    <span className="block">
+      <span
+        className={`mr-2 inline-block font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase ${accentClass}`}
+      >
+        {rubric}
+      </span>
+      <span className="font-serif text-[16px] leading-[1.36] text-ink/92">
+        {body}
+      </span>
+    </span>
+  );
+}
+
 export function CareerDrawer({
   open,
   onClose,
@@ -183,16 +214,15 @@ export function CareerDrawer({
 
             {/* Scrollable Archival Ledger Body */}
             <div className="paper-grain wagara-subtle flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
-              {/* Engineering Thesis Strip */}
-              <div className="border-l-2 border-crimson bg-parchment/90 px-4 py-3 text-xs leading-relaxed text-ink/90 sm:text-[13px]">
-                {SITE_META.manifestoStatement}
-              </div>
-
               {/* Employer Group 1: Emergent */}
               {showEmergent && emergentRole && (
-                <article className="relative border-2 border-ink bg-ivory p-5 shadow-[4px_4px_0_0_#7C1D1A]">
+                <article className="relative overflow-hidden border-2 border-ink bg-ivory p-5 shadow-[4px_4px_0_0_#7C1D1A]">
+                  <div
+                    aria-hidden="true"
+                    className="pattern-manuscript pointer-events-none absolute inset-0 opacity-45"
+                  />
                   <GoldCorners />
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/15 pb-3.5">
+                  <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b border-ink/15 pb-3.5">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold text-crimson uppercase">
                         <Building2 className="h-3.5 w-3.5" />
@@ -202,13 +232,13 @@ export function CareerDrawer({
                           {emergentRole.location}
                         </span>
                       </div>
-                      <h3 className="mt-1 font-serif text-2xl font-bold text-ink">
+                      <h3 className="mt-1 font-serif text-2xl font-bold tracking-tight text-ink sm:text-[1.65rem]">
                         {emergentRole.title}
                       </h3>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="border border-ink/35 bg-cream px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink">
+                      <span className="border border-crimson/40 bg-parchment px-2.5 py-1 font-mono text-[10.5px] font-semibold text-crimson">
                         {emergentRole.period}
                       </span>
                       <button
@@ -228,17 +258,30 @@ export function CareerDrawer({
                   </div>
 
                   {emergentRole.hook && (
-                    <p className="mt-3.5 border-l-2 border-vermilion pl-3 font-serif text-base italic text-crimson sm:text-lg">
+                    <p className="relative z-10 mt-3.5 border-l-2 border-vermilion pl-3 font-serif text-[17px] italic leading-snug text-crimson">
                       “{emergentRole.hook}”
                     </p>
                   )}
 
+                  {emergentRole.domains && emergentRole.domains.length > 0 && (
+                    <div className="relative z-10 mt-3 flex flex-wrap gap-1.5">
+                      {emergentRole.domains.map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-crimson/35 bg-parchment/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-crimson uppercase"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {expandedGroups.emergent && (
-                    <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-ink/88">
+                    <ul className="relative z-10 mt-3.5 space-y-2.5">
                       {emergentRole.bullets.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-vermilion" />
-                          <span>{bullet}</span>
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 border border-gold bg-vermilion" />
+                          <RubricBullet bullet={bullet} accentClass="text-vermilion" />
                         </li>
                       ))}
                     </ul>
@@ -248,9 +291,13 @@ export function CareerDrawer({
 
               {/* Employer Group 2: Rayvector Technologies (Grouped Strictly by Employer) */}
               {showRayvector && (rayvectorFtRole || rayvectorInternRole) && (
-                <article className="relative border-2 border-ink bg-ivory p-5 shadow-[4px_4px_0_0_#121010]">
+                <article className="relative overflow-hidden border-2 border-ink bg-ivory p-5 shadow-[4px_4px_0_0_#121010]">
+                  <div
+                    aria-hidden="true"
+                    className="pattern-manuscript pointer-events-none absolute inset-0 opacity-45"
+                  />
                   <GoldCorners />
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/15 pb-3.5">
+                  <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 border-b border-ink/15 pb-3.5">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold text-vermilion uppercase">
                         <Building2 className="h-3.5 w-3.5" />
@@ -258,13 +305,13 @@ export function CareerDrawer({
                         <span className="text-ink/35">·</span>
                         <span className="text-ink/70">Bengaluru</span>
                       </div>
-                      <h3 className="mt-1 font-serif text-2xl font-bold text-ink">
+                      <h3 className="mt-1 font-serif text-2xl font-bold tracking-tight text-ink sm:text-[1.65rem]">
                         Backend &amp; Migration Engineering
                       </h3>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="border border-ink/35 bg-cream px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink">
+                      <span className="border border-ink/35 bg-parchment px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink">
                         May 2025 – Jul 2026
                       </span>
                       <button
@@ -284,9 +331,9 @@ export function CareerDrawer({
                   </div>
 
                   {rayvectorFtRole && (
-                    <div className="mt-4">
+                    <div className="relative z-10 mt-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h4 className="font-mono text-xs font-bold tracking-wider text-ink uppercase">
+                        <h4 className="font-mono text-xs font-bold tracking-wider text-crimson uppercase">
                           {rayvectorFtRole.title}
                         </h4>
                         <span className="font-mono text-[10.5px] text-ink/70">
@@ -295,20 +342,33 @@ export function CareerDrawer({
                       </div>
 
                       {rayvectorFtRole.hook && (
-                        <p className="mt-2.5 border-l-2 border-gold pl-3 font-serif text-base italic text-crimson">
+                        <p className="mt-2.5 border-l-2 border-gold pl-3 font-serif text-[17px] italic leading-snug text-crimson">
                           “{rayvectorFtRole.hook}”
                         </p>
                       )}
 
+                      {rayvectorFtRole.domains && rayvectorFtRole.domains.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {rayvectorFtRole.domains.map((tag) => (
+                            <span
+                              key={tag}
+                              className="border border-bronze/40 bg-parchment/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-bronze uppercase"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
                       {expandedGroups.rayvector && (
-                        <ul className="mt-3 space-y-2 text-[13px] leading-relaxed text-ink/88">
+                        <ul className="mt-3.5 space-y-2.5">
                           {rayvectorFtRole.bullets.map((bullet) => (
                             <li
                               key={bullet}
                               className="flex items-start gap-2.5"
                             >
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />
-                              <span>{bullet}</span>
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 border border-gold bg-ink" />
+                              <RubricBullet bullet={bullet} accentClass="text-crimson" />
                             </li>
                           ))}
                         </ul>
@@ -317,7 +377,7 @@ export function CareerDrawer({
                   )}
 
                   {rayvectorInternRole && (
-                    <div className="mt-4 border-t border-ink/15 pt-4">
+                    <div className="relative z-10 mt-4 border-t border-ink/15 pt-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h4 className="font-mono text-xs font-bold tracking-wider text-ink uppercase">
                           {rayvectorInternRole.title}
@@ -328,14 +388,14 @@ export function CareerDrawer({
                       </div>
 
                       {expandedGroups.rayvector && (
-                        <ul className="mt-2.5 space-y-2 text-[13px] leading-relaxed text-ink/88">
+                        <ul className="mt-2.5 space-y-2">
                           {rayvectorInternRole.bullets.map((bullet) => (
                             <li
                               key={bullet}
                               className="flex items-start gap-2.5"
                             >
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />
-                              <span>{bullet}</span>
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 border border-gold bg-ink" />
+                              <RubricBullet bullet={bullet} accentClass="text-bronze" />
                             </li>
                           ))}
                         </ul>
@@ -362,12 +422,12 @@ export function CareerDrawer({
                           className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/15 pb-3 last:border-b-0 last:pb-0"
                         >
                           <div>
-                            <p className="text-sm font-bold text-ink">
+                            <p className="font-serif text-base font-bold text-ink">
                               {row.employer}
                             </p>
-                            <p className="text-xs text-ink/80">{row.title}</p>
+                            <p className="font-serif text-sm italic text-ink/80">{row.title}</p>
                           </div>
-                          <span className="font-mono text-[11px] font-medium text-ink/70">
+                          <span className="font-mono text-[11px] font-medium text-crimson">
                             {row.period}
                           </span>
                         </div>
@@ -393,7 +453,7 @@ export function CareerDrawer({
                           className="group flex items-start justify-between gap-3 border border-ink/25 bg-cream p-3.5 transition-colors hover:border-vermilion"
                         >
                           <div>
-                            <p className="text-sm font-bold text-ink group-hover:text-vermilion">
+                            <p className="font-serif text-base font-bold text-ink group-hover:text-vermilion">
                               {cert.name}
                             </p>
                             <p className="mt-0.5 font-mono text-[11px] text-ink/70">

@@ -349,6 +349,7 @@ export type CareerRole = {
   period: string;
   title: string;
   hook?: string;
+  domains?: string[];
   bullets: string[];
   timelineOnly?: boolean;
 };
@@ -360,13 +361,12 @@ export const CAREER_LEDGER: CareerRole[] = [
     location: "Bengaluru (Hybrid)",
     period: "Aug 2026 – Present",
     title: "Senior Technical Solutions Engineer",
-    hook: "When an autonomous platform fractures across Kubernetes sandboxes, cloud deploys, edge TLS, and an LLM gateway, I trace raw signals to the pinned commit—and ship the upstream fix, regression check, and MCP runbook together.",
+    hook: "Tracing live fractures from raw signals to the pinned commit — shipping the fix, check, and runbook together.",
+    domains: ["GKE · GCP · AWS", "Cloudflare · MongoDB PITR", "Grafana · MCP 200+"],
     bullets: [
-      "Engineer across the full production stack of an agentic AI app-building platform — Kubernetes (GKE) sandboxes, multi-cloud (GCP / AWS) deploy pipelines, Cloudflare edge, MongoDB (Atlas, PITR), and the LLM gateway.",
-      "Ship fixes upstream into the platform codebase: trace production failure modes to code paths at the pinned release, then land the code change, regression check, and runbook.",
-      "Root-cause distributed-system failures from raw signals — probe failures, CPU throttling, startup hangs, arm64 build breaks, egress allowlists — correlating Grafana (Loki, VictoriaMetrics, ClickHouse) with SQL across PostgreSQL, MongoDB, and BigQuery.",
-      "Restore production workloads across cloud-migration regressions and harden data and edge layers (backup & recovery, secrets hygiene, network ACLs, DNS and TLS).",
-      "Apply harness engineering to AI-assisted root-cause analysis: retrieval-grounded knowledge base of 200+ versioned procedures, failure-mode taxonomy, and human-in-the-loop review gates wired via MCP.",
+      "FULL-STACK PROD — Own reliability across GKE sandboxes, GCP/AWS deploys, Cloudflare edge, MongoDB PITR, and LLM gateways.",
+      "UPSTREAM FIXES — Correlate Loki, VictoriaMetrics, ClickHouse, and SQL to land root-cause patches and regression checks.",
+      "MCP RCA HARNESS — Built a retrieval-grounded 200+ runbook knowledge base with failure taxonomies and human review gates.",
     ],
   },
   {
@@ -375,12 +375,12 @@ export const CAREER_LEDGER: CareerRole[] = [
     location: "Bengaluru",
     period: "Sep 2025 – Jul 2026",
     title: "Software Engineer (Full-Time)",
-    hook: "Built the FastAPI and PostgreSQL core for a multinational client—then migrated live production off Firebase with zero downtime.",
+    hook: "Engineered the FastAPI & PostgreSQL core — then migrated live production off Firebase with zero downtime.",
+    domains: ["FastAPI · Azure PG", "Docker · Nginx · AWS EC2", "RAG · Spatial KMZ/KML"],
     bullets: [
-      "Designed and shipped the production backend of a Plot Management System for a multinational client — FastAPI, PostgreSQL, JWT auth, cursor-based pagination, and Redis caching under concurrent load.",
-      "Led a Firebase → PostgreSQL migration with zero downtime: redesigned APIs, relational schema, spatial KMZ/KML ingestion, and cloud infrastructure, cutting data-fetch latency.",
-      "Containerized services with Docker on Azure VM behind Nginx; owned DNS and release pipelines for two live environments, plus a Voting Platform REST API on AWS EC2.",
-      "Built a RAG-powered documentation generator and multi-agent pipeline (code analysis, writing, QA) producing DOCX/PDF docs from any codebase.",
+      "ZERO-DOWNTIME MIGRATION — Moved a multinational client's Plot Management System from Firebase to Azure PostgreSQL with spatial KMZ/KML.",
+      "CONCURRENT BACKEND — Built FastAPI, HS256 JWT auth, cursor pagination, Redis caching, and Docker/Nginx releases on Azure & AWS.",
+      "AI DOCS PIPELINE — Shipped a multi-agent RAG documentation generator producing formatted DOCX/PDF manuals from codebases.",
     ],
   },
   {
@@ -390,7 +390,7 @@ export const CAREER_LEDGER: CareerRole[] = [
     period: "May 2025 – Aug 2025",
     title: "Software Developer Intern",
     bullets: [
-      "Architected the initial Plot Management System backend on FastAPI and Firestore with HS256 JWT auth, Redis caching, and Docker deployment on Azure VM behind Nginx.",
+      "INITIAL CORE — Architected the first FastAPI, Firestore, Redis, and Docker backend deployed on Azure VM behind Nginx.",
     ],
   },
   {
@@ -700,7 +700,7 @@ export const CULTURAL_LENSES: CulturalLens[] = [
     title: "Kafka & Dostoevsky",
     epigraph: "Why auditability beats opaque bureaucracy.",
     summary:
-      "Reading Franz Kafka's bureaucratic labyrinths alongside Fyodor Dostoevsky's moral pressure makes it clear why opaque workflows trap people unless systems stay accountable and human-grounded.",
+      "Kafka's bureaucratic labyrinths and Dostoevsky's moral tension underline why systems must remain human-grounded and auditable.",
     visualCue: "Fiction · Philosophy · Human agency",
     sealKind: "kafka",
     sealLabel: "HOVER SEAL · AUDIT FLOW",
@@ -717,7 +717,7 @@ export const CULTURAL_LENSES: CulturalLens[] = [
     title: "World History & Empires",
     epigraph: "Classical Greece, Rome, Byzantium, India, and America.",
     summary:
-      "Studying why the Eastern Roman (Byzantine) Empire outlasted Western fragmentation — alongside Classical Greece, Medieval Europe, Indian, and American history — builds long-horizon judgment.",
+      "Studying why Byzantium endured across centuries alongside Classical Greece, Rome, India, and America builds long-horizon systemic judgment.",
     visualCue: "Greece · Rome · Byzantium · India · America",
     sealKind: "history",
     sealLabel: "HOVER SEAL · CONTINUITY TRACE",
@@ -734,7 +734,7 @@ export const CULTURAL_LENSES: CulturalLens[] = [
     title: "Japanese Anime & Football",
     epigraph: "Demon Slayer, Steins;Gate, Monster, Black Clover — and Messi's half-space.",
     summary:
-      "Japanese animation stands at the intersection of human philosophy and visual storytelling, paired with UCL nights and Messi positional geometry — alongside daily first-principles AI study.",
+      "Japanese anime merges narrative causality with visual framing — paired cleanly with Champions League nights and half-space geometry.",
     visualCue: "Demon Slayer · Steins;Gate · Monster · Black Clover · UCL",
     sealKind: "motion",
     sealLabel: "HOVER SEAL · ANIME & 4-3-3",

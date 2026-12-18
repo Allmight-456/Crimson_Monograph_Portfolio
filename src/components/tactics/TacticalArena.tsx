@@ -31,13 +31,6 @@ import {
   type SkillItem,
 } from "@/content/facts";
 
-const FORMATION_COLUMN_META: Record<string, string> = {
-  rasputin: "Single-loop agent",
-  amadeus: "Governance plane",
-  ticketflow: "Concurrency API",
-  "emergent-prod": "Prod RCA harness",
-};
-
 export function TacticalArena() {
   const boardWrapRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -188,21 +181,21 @@ export function TacticalArena() {
   return (
     <section
       id="systems"
-      className="relative z-10 overflow-x-clip border-t border-gold/40 bg-ink py-20 text-cream shadow-[0_-28px_70px_rgba(0,0,0,0.62)] sm:py-24"
+      className="relative z-10 overflow-x-clip border-t border-gold/40 bg-ink py-10 text-cream shadow-[0_-28px_70px_rgba(0,0,0,0.62)] sm:py-12"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <PerspectiveStageReveal>
           <div onPointerLeave={handleArenaStageLeave}>
-            {/* Full-Width Tall Vertical-Column Hover Zone: Headline + 5-Column Switcher + Gold Horizon Beam */}
+            {/* Full-Width Vertical-Column Hover Zone: Header + Compact 5-Column Switcher */}
             <div
               onPointerMove={handleUpperZoneMove}
               onPointerLeave={handleUpperZoneLeave}
-              className="relative border-b border-gold/25 pt-2 pb-7"
+              className="relative border-b border-gold/25 pt-1 pb-3.5"
             >
               {/* Subtle vertical column guide tint visible while sweeping the upper zone on desktop */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 hidden grid-cols-5 gap-2.5 lg:grid"
+                className="pointer-events-none absolute inset-0 hidden grid-cols-5 gap-2 lg:grid"
               >
                 {[0, 1, 2, 3, 4].map((col) => (
                   <div
@@ -218,23 +211,23 @@ export function TacticalArena() {
                 ))}
               </div>
 
-              <div className="relative z-10 flex flex-wrap items-end justify-between gap-4">
+              <div className="relative z-10 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs font-bold tracking-[0.16em] text-gold uppercase">
+                  <p className="font-mono text-[11px] font-bold tracking-[0.16em] text-gold uppercase">
                     CHAPTER II // PRODUCTION ARCHITECTURE TOPOLOGIES
                   </p>
-                  <h2 className="mt-2 font-serif text-4xl font-bold tracking-tight sm:text-5xl">
+                  <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
                     Production Architecture{" "}
                     <span className="italic font-normal text-gold">Topologies</span>
                   </h2>
                 </div>
-                <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-cream/70 uppercase">
-                  Sweep any vertical column · Click Matchday 4-3-3 to pin pitch across projects
+                <p className="font-mono text-[10.5px] font-semibold tracking-[0.1em] text-cream/70 uppercase">
+                  Sweep any vertical column · Click Matchday 4-3-3 to pin pitch
                 </p>
               </div>
 
-              {/* 5-Column Full-Width Architectural Switcher Rail */}
-              <div className="relative z-10 mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+              {/* Compact 5-Column Architectural Switcher Rail */}
+              <div className="relative z-10 mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                 {FORMATIONS.map((f, idx) => {
                   const active = f.id === formation.id;
                   const colHovered = hoveredColIdx === idx;
@@ -252,7 +245,7 @@ export function TacticalArena() {
                       }}
                       aria-pressed={active}
                       style={{ "--arch-wipe-bg": active ? "#7C1D1A" : "#C8281E" } as CSSProperties}
-                      className={`arch-plate group relative flex min-h-[78px] w-full flex-col items-start justify-between border px-4 py-3 text-left font-mono transition-colors duration-200 sm:min-h-[86px] ${
+                      className={`arch-plate group relative flex min-h-[46px] w-full flex-col items-start justify-center gap-0.5 border px-3 py-2 text-left font-mono transition-colors duration-200 ${
                         active
                           ? "border-gold bg-vermilion text-ivory ring-1 ring-gold ring-offset-1 ring-offset-ink"
                           : colHovered
@@ -278,21 +271,14 @@ export function TacticalArena() {
                       />
 
                       <span
-                        className={`relative z-10 text-[10px] font-bold tracking-[0.14em] uppercase ${
+                        className={`relative z-10 text-[9.5px] font-bold tracking-[0.14em] uppercase ${
                           active ? "text-gold" : "text-gold/85 group-hover:text-ivory"
                         }`}
                       >
                         [{f.code}]
                       </span>
-                      <span className="relative z-10 mt-1 text-xs leading-tight font-bold tracking-[0.06em] uppercase sm:text-[13px]">
+                      <span className="relative z-10 text-xs leading-tight font-bold tracking-[0.05em] uppercase">
                         {f.title}
-                      </span>
-                      <span
-                        className={`relative z-10 mt-1 text-[10px] font-medium ${
-                          active ? "text-ivory/85" : "text-cream/65 group-hover:text-ivory/90"
-                        }`}
-                      >
-                        {FORMATION_COLUMN_META[f.id] ?? "System DAG"}
                       </span>
                     </button>
                   );
@@ -320,7 +306,7 @@ export function TacticalArena() {
                       "--arch-wipe-bg": matchdayActive ? "#9E6B43" : "#D4AF5A",
                     } as CSSProperties
                   }
-                  className={`arch-plate group relative col-span-2 flex min-h-[78px] w-full flex-col items-start justify-between border px-4 py-3 text-left font-mono transition-colors duration-200 sm:col-span-1 sm:min-h-[86px] ${
+                  className={`arch-plate group relative col-span-2 flex min-h-[46px] w-full flex-col items-start justify-center gap-0.5 border px-3 py-2 text-left font-mono transition-colors duration-200 sm:col-span-1 ${
                     matchdayActive
                       ? "border-gold bg-gold text-ink ring-1 ring-gold ring-offset-1 ring-offset-ink"
                       : hoveredColIdx === 4
@@ -346,36 +332,27 @@ export function TacticalArena() {
                   />
 
                   <span
-                    className={`relative z-10 inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] uppercase ${
+                    className={`relative z-10 inline-flex items-center gap-1.5 text-[9.5px] font-bold tracking-[0.14em] uppercase ${
                       matchdayActive ? "text-ink/80" : "text-gold group-hover:text-ink"
                     }`}
                   >
-                    <Trophy className="h-3.5 w-3.5 shrink-0" />
-                    <span>{matchdayPinned ? "PINNED LENS" : "PITCH LENS"}</span>
+                    <Trophy className="h-3 w-3 shrink-0" />
+                    <span>{matchdayPinned ? "PINNED PITCH" : "PITCH LENS"}</span>
                   </span>
-                  <span className="relative z-10 mt-1 text-xs leading-tight font-bold tracking-[0.06em] uppercase sm:text-[13px]">
+                  <span className="relative z-10 text-xs leading-tight font-bold tracking-[0.05em] uppercase">
                     Matchday 4-3-3
-                  </span>
-                  <span
-                    className={`relative z-10 mt-1 text-[10px] font-medium ${
-                      matchdayActive ? "text-ink/85" : "text-cream/70 group-hover:text-ink/85"
-                    }`}
-                  >
-                    {matchdayPinned
-                      ? "Click to release pin"
-                      : "Hover preview · Click pin"}
                   </span>
                 </button>
               </div>
             </div>
 
-            <GoldHorizonBeam className="mt-6 mb-2" />
+            <GoldHorizonBeam className="my-3" />
 
             {/* Scroll-Scrubbed Shoji Clip-Path + 3D Cursor Tilt Vector Topology Board */}
             <div
               ref={boardWrapRef}
               style={{ perspective: "1200px" }}
-              className="mt-6"
+              className="mt-2.5"
             >
           <motion.div
             onPointerMove={handleBoardMove}
@@ -387,7 +364,7 @@ export function TacticalArena() {
               rotateY: reducedMotion ? 0 : rotateY,
               transformStyle: "preserve-3d",
             }}
-            className="relative border-2 border-gold/45 bg-charcoal p-4 shadow-2xl will-change-transform sm:p-6"
+            className="relative border-2 border-gold/45 bg-charcoal p-3 shadow-2xl will-change-transform sm:p-4"
           >
             {/* Dynamic cursor highlight overlay */}
             <motion.div
@@ -396,7 +373,7 @@ export function TacticalArena() {
               className="pointer-events-none absolute inset-0 z-0"
             />
 
-            <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-cream/75">
+            <div className="relative z-10 mb-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-cream/75">
               <span>
                 {matchdayActive
                   ? `MATCHDAY 4-3-3 FALSE NINE LENS — ${formation.title} NODES MAPPED TO HALF-SPACE GEOMETRY`
@@ -407,7 +384,7 @@ export function TacticalArena() {
 
             <svg
               viewBox="0 0 700 240"
-              className="relative z-10 h-auto w-full select-none"
+              className="relative z-10 max-h-[260px] w-full select-none sm:max-h-[295px]"
               role="img"
               aria-label={`${formation.title} architecture topology`}
             >
@@ -574,23 +551,23 @@ export function TacticalArena() {
               })}
             </svg>
 
-            <div className="relative z-10 mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="border border-cream/15 bg-ink/70 p-4">
-                <p className="font-mono text-[10.5px] font-bold text-vermilion uppercase">
+            <div className="relative z-10 mt-2.5 grid gap-2.5 sm:grid-cols-2">
+              <div className="border border-cream/15 bg-ink/70 p-3">
+                <p className="font-mono text-[10px] font-bold text-vermilion uppercase">
                   Selected Node · {activeNode.label} (
                   {matchdayActive ? activeMatchdaySlot.role : activeNode.role})
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-cream/85">
+                <p className="mt-0.5 text-xs leading-snug text-cream/85">
                   {matchdayActive
                     ? `${activeMatchdaySlot.note} — ${activeNode.detail}`
                     : activeNode.detail}
                 </p>
               </div>
-              <div className="border border-cream/15 bg-ink/70 p-4">
-                <p className="font-mono text-[10.5px] font-bold text-gold uppercase">
+              <div className="border border-cream/15 bg-ink/70 p-3">
+                <p className="font-mono text-[10px] font-bold text-gold uppercase">
                   Core Architectural Guarantee
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-cream/85">
+                <p className="mt-0.5 text-xs leading-snug text-cream/85">
                   {formation.invariant}
                 </p>
               </div>
