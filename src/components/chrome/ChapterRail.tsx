@@ -39,58 +39,48 @@ export function ChapterRail() {
     };
   }, []);
 
+  // The rail floats over both dark and paper chapters, so its ink follows the page.
+  const onPaper = activeId === "work" || activeId === "mind";
+
   return (
     <nav
       aria-label="Chapter index"
-      className="group/rail fixed right-0 top-1/2 z-30 hidden -translate-y-1/2 py-12 pl-16 pr-3 xl:flex"
+      className={`group/rail fixed top-1/2 right-0 z-30 hidden -translate-y-1/2 transition-colors duration-500 xl:block ${
+        onPaper ? "text-crimson" : "text-cream"
+      }`}
     >
-      <div className="relative flex flex-col items-end gap-1.5 border border-gold/45 bg-ink/90 p-2 text-cream shadow-xl backdrop-blur-md">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 h-1.5 w-1.5 border-t border-l border-gold"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 h-1.5 w-1.5 border-r border-b border-gold"
-        />
-        <ul className="flex flex-col items-end gap-1.5">
-          {CHAPTERS.map((chap) => {
-            const active = activeId === chap.id;
-            return (
-              <li key={chap.id} className="flex justify-end">
-                <a
-                  href={`#${chap.id}`}
-                  aria-label={`Chapter ${chap.numeral}: ${chap.label} — ${chap.tag}`}
-                  aria-current={active ? "location" : undefined}
-                  className={`group flex items-center justify-end border px-3 py-2.5 font-mono text-[10.5px] whitespace-nowrap transition-colors ${
-                    active
-                      ? "border-gold/75 bg-crimson font-bold text-ivory"
-                      : "border-transparent text-cream/75 hover:border-gold/45 hover:bg-charcoal hover:text-cream"
+      <ul className="flex flex-col items-end">
+        {CHAPTERS.map((chap) => {
+          const active = activeId === chap.id;
+          return (
+            <li key={chap.id}>
+              <a
+                href={`#${chap.id}`}
+                aria-label={`Chapter ${chap.numeral}: ${chap.label}`}
+                aria-current={active ? "location" : undefined}
+                className="group flex h-9 items-center justify-end gap-2.5 pr-2 pl-6"
+              >
+                <span className="pointer-events-none translate-x-2 bg-ink px-2.5 py-1 text-xs font-medium whitespace-nowrap text-cream opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                  {chap.label}
+                </span>
+                <span
+                  className={`font-serif text-sm font-bold italic transition-opacity duration-300 ${
+                    active ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                   }`}
                 >
-                  <span className="flex max-w-0 flex-col items-end overflow-hidden text-right opacity-0 transition-[max-width,opacity,margin] duration-200 ease-out group-hover/rail:mr-2.5 group-hover/rail:max-w-[200px] group-hover/rail:opacity-100 group-hover:mr-2.5 group-hover:max-w-[200px] group-hover:opacity-100 group-focus-visible:mr-2.5 group-focus-visible:max-w-[200px] group-focus-visible:opacity-100">
-                    <span className="text-[10px] leading-tight font-bold tracking-[0.08em] text-ivory uppercase">
-                      {chap.label}
-                    </span>
-                    <span className="text-[9px] leading-tight font-medium tracking-[0.05em] text-gold/90">
-                      {chap.tag}
-                    </span>
-                  </span>
-                  <span className="inline-flex min-w-[1.25rem] justify-center font-serif text-xs font-bold italic text-gold">
-                    {chap.numeral}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`ml-1.5 h-1.5 w-1.5 shrink-0 transition-colors ${
-                      active ? "bg-gold" : "bg-cream/25 group-hover:bg-vermilion"
-                    }`}
-                  />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+                  {chap.numeral}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`h-px bg-current transition-[width,opacity] duration-300 ${
+                    active ? "w-6 opacity-100" : "w-3 opacity-55 group-hover:w-6 group-hover:opacity-100"
+                  }`}
+                />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

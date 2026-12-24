@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import {
+  Anton,
+  Bodoni_Moda,
   Cormorant_Garamond,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
   Shippori_Mincho,
+  UnifrakturCook,
 } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
@@ -23,6 +26,8 @@ const shippori = Shippori_Mincho({
   weight: ["500", "700", "800"],
   variable: "--font-shippori",
   display: "swap",
+  // Google splits this face into ~120 slices per weight; preloading fetched all of them (7 MB).
+  preload: false,
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -37,6 +42,32 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
   variable: "--font-jetbrains",
   display: "swap",
+});
+
+// Faces used only on the printed book covers, so they are never preloaded.
+const poster = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-poster",
+  display: "swap",
+  preload: false,
+});
+
+const didone = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: "700",
+  style: "italic",
+  variable: "--font-didone",
+  display: "swap",
+  preload: false,
+});
+
+const blackletter = UnifrakturCook({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-blackletter",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -81,7 +112,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${shippori.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${cormorant.variable} ${shippori.variable} ${jakarta.variable} ${jetbrains.variable} ${poster.variable} ${didone.variable} ${blackletter.variable}`}
     >
       <body>
         <script

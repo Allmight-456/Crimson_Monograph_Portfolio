@@ -534,8 +534,12 @@ export const TECH_STACK_GROUPS: SkillGroup[] = [
   },
 ];
 
+/** The shape a service takes on the 3D board. */
+export type ServiceBlock = "core" | "rack" | "store" | "vector" | "gate" | "guard" | "lock" | "ledger" | "signal" | "chip";
+
 export type FormationNode = {
   id: string;
+  block: ServiceBlock;
   label: string;
   role: string;
   x: number;
@@ -579,13 +583,13 @@ export const FORMATIONS: FormationTopology[] = [
     subtitle: "Single-Loop Agent · Hybrid RAG · No Router",
     invariant: "One brain decides tool calls; provenance-stamped SQLite + libSQL FTS5/RRF handles recall; loop-eval gates regressions.",
     nodes: [
-      { id: "n0", label: "Slack Thread", role: "Ingress", x: 76, y: 120, color: "#D4AF5A", detail: "@mention, DM, /loop, or AI Assistant pane routed without intent classifiers." },
-      { id: "n1", label: "FTS5 Lexical", role: "Recall", x: 205, y: 60, color: "#9E6B43", detail: "Exact symbol & keyword recall inside libSQL/Turso." },
-      { id: "n2", label: "fastembed Vector", role: "Recall", x: 205, y: 180, color: "#8A2024", detail: "Local semantic embeddings — zero external embedding API key required." },
-      { id: "n3", label: "Strands Loop", role: "Core", x: 350, y: 120, color: "#C8281E", detail: "Single Strands agent loop on MiniMax M3 fusing RRF memory context." },
-      { id: "n4", label: "Runtime MCP", role: "Action", x: 495, y: 60, color: "#9E6B43", detail: "Jira auto-triage + runtime MCP tools gated by risky-method blocklist." },
-      { id: "n5", label: "Episodic SQLite", role: "Memory", x: 495, y: 180, color: "#F5EFE4", detail: "Provenance stamped (who, where, when) + per-step telemetry persistence." },
-      { id: "n6", label: "loop-eval Gate", role: "CI Guard", x: 616, y: 120, color: "#D4AF5A", detail: "Golden-set CI evaluation suite plus tool-call and token budget caps." },
+      { id: "n0", block: "gate", label: "Slack Thread", role: "Ingress", x: 76, y: 120, color: "#D4AF5A", detail: "@mention, DM, /loop, or AI Assistant pane routed without intent classifiers." },
+      { id: "n1", block: "store", label: "FTS5 Lexical", role: "Recall", x: 205, y: 60, color: "#9E6B43", detail: "Exact symbol & keyword recall inside libSQL/Turso." },
+      { id: "n2", block: "vector", label: "fastembed Vector", role: "Recall", x: 205, y: 180, color: "#8A2024", detail: "Local semantic embeddings — zero external embedding API key required." },
+      { id: "n3", block: "core", label: "Strands Loop", role: "Core", x: 350, y: 120, color: "#C8281E", detail: "Single Strands agent loop on MiniMax M3 fusing RRF memory context." },
+      { id: "n4", block: "chip", label: "Runtime MCP", role: "Action", x: 495, y: 60, color: "#9E6B43", detail: "Jira auto-triage + runtime MCP tools gated by risky-method blocklist." },
+      { id: "n5", block: "store", label: "Episodic SQLite", role: "Memory", x: 495, y: 180, color: "#F5EFE4", detail: "Provenance stamped (who, where, when) + per-step telemetry persistence." },
+      { id: "n6", block: "guard", label: "loop-eval Gate", role: "CI Guard", x: 616, y: 120, color: "#D4AF5A", detail: "Golden-set CI evaluation suite plus tool-call and token budget caps." },
     ],
     edges: [
       [0, 1],
@@ -606,13 +610,13 @@ export const FORMATIONS: FormationTopology[] = [
     subtitle: "Evaluation Control Plane · Human-Gated Activation",
     invariant: "Consented Codex runs compile into candidate skills; unpromoted skills never activate; retrieval abstains rather than guessing.",
     nodes: [
-      { id: "n0", label: "Codex CLI Run", role: "Capture", x: 76, y: 120, color: "#D4AF5A", detail: "Captures only explicitly opted-in coding harness trajectories." },
-      { id: "n1", label: "Custom Redact", role: "Filter", x: 205, y: 58, color: "#9E6B43", detail: "Strips secrets and tokens before writing candidate records." },
-      { id: "n2", label: "node:sqlite FTS5", role: "Index", x: 205, y: 182, color: "#8A2024", detail: "Local Node 24+ SQLite index with deterministic scoring." },
-      { id: "n3", label: "Skill Compiler", role: "Compile", x: 350, y: 120, color: "#C8281E", detail: "Outputs schema-validated previews under skills/candidates/." },
-      { id: "n4", label: "Abstain Guard", role: "Safety", x: 495, y: 58, color: "#96191D", detail: "Refuses noisy retrieval matches rather than injecting bad instructions." },
-      { id: "n5", label: "Fastify + UI", role: "Review", x: 495, y: 182, color: "#F5EFE4", detail: "Human rationale recorded in skills/reviews/." },
-      { id: "n6", label: "registry.yaml", role: "Promote", x: 616, y: 120, color: "#D4AF5A", detail: "Activation boundary: only named human promotions go live." },
+      { id: "n0", block: "chip", label: "Codex CLI Run", role: "Capture", x: 76, y: 120, color: "#D4AF5A", detail: "Captures only explicitly opted-in coding harness trajectories." },
+      { id: "n1", block: "gate", label: "Custom Redact", role: "Filter", x: 205, y: 58, color: "#9E6B43", detail: "Strips secrets and tokens before writing candidate records." },
+      { id: "n2", block: "store", label: "node:sqlite FTS5", role: "Index", x: 205, y: 182, color: "#8A2024", detail: "Local Node 24+ SQLite index with deterministic scoring." },
+      { id: "n3", block: "core", label: "Skill Compiler", role: "Compile", x: 350, y: 120, color: "#C8281E", detail: "Outputs schema-validated previews under skills/candidates/." },
+      { id: "n4", block: "guard", label: "Abstain Guard", role: "Safety", x: 495, y: 58, color: "#96191D", detail: "Refuses noisy retrieval matches rather than injecting bad instructions." },
+      { id: "n5", block: "rack", label: "Fastify + UI", role: "Review", x: 495, y: 182, color: "#F5EFE4", detail: "Human rationale recorded in skills/reviews/." },
+      { id: "n6", block: "ledger", label: "registry.yaml", role: "Promote", x: 616, y: 120, color: "#D4AF5A", detail: "Activation boundary: only named human promotions go live." },
     ],
     edges: [
       [0, 1],
@@ -633,13 +637,13 @@ export const FORMATIONS: FormationTopology[] = [
     subtitle: "Go Booking API · Layered Concurrency Invariants",
     invariant: "Three independent defenses — distributed Redis lock, PostgreSQL row lock, and optimistic version check — guarantee zero double-bookings.",
     nodes: [
-      { id: "n0", label: "JWT HS256 RBAC", role: "Auth", x: 76, y: 66, color: "#D4AF5A", detail: "Role separation: authenticated reads vs admin inventory writes." },
-      { id: "n1", label: "Lua Rate Limit", role: "Edge", x: 76, y: 174, color: "#9E6B43", detail: "Atomic sliding-window Redis + Lua script prevents burst abuse." },
-      { id: "n2", label: "Redis Lock", role: "Layer 1", x: 220, y: 120, color: "#C8281E", detail: "Short-TTL distributed lock stops redundant concurrent DB contention." },
-      { id: "n3", label: "SELECT FOR UPDATE", role: "Layer 2", x: 365, y: 62, color: "#8A2024", detail: "PostgreSQL row-level serialization inside atomic transaction." },
-      { id: "n4", label: "Version Check", role: "Layer 3", x: 365, y: 178, color: "#9E6B43", detail: "Optimistic CAS guard rejects stale inventory reads even after lock expiry." },
-      { id: "n5", label: "Atomic Commit", role: "DB", x: 505, y: 120, color: "#F5EFE4", detail: "Batch operations & cancellation inventory restoration in one txn." },
-      { id: "n6", label: "JSONB Audit Log", role: "Proof", x: 616, y: 120, color: "#D4AF5A", detail: "Immutable field-level diffs, actor ID, and client IP recorded on write." },
+      { id: "n0", block: "gate", label: "JWT HS256 RBAC", role: "Auth", x: 76, y: 66, color: "#D4AF5A", detail: "Role separation: authenticated reads vs admin inventory writes." },
+      { id: "n1", block: "signal", label: "Lua Rate Limit", role: "Edge", x: 76, y: 174, color: "#9E6B43", detail: "Atomic sliding-window Redis + Lua script prevents burst abuse." },
+      { id: "n2", block: "lock", label: "Redis Lock", role: "Layer 1", x: 220, y: 120, color: "#C8281E", detail: "Short-TTL distributed lock stops redundant concurrent DB contention." },
+      { id: "n3", block: "store", label: "SELECT FOR UPDATE", role: "Layer 2", x: 365, y: 62, color: "#8A2024", detail: "PostgreSQL row-level serialization inside atomic transaction." },
+      { id: "n4", block: "guard", label: "Version Check", role: "Layer 3", x: 365, y: 178, color: "#9E6B43", detail: "Optimistic CAS guard rejects stale inventory reads even after lock expiry." },
+      { id: "n5", block: "core", label: "Atomic Commit", role: "DB", x: 505, y: 120, color: "#F5EFE4", detail: "Batch operations & cancellation inventory restoration in one txn." },
+      { id: "n6", block: "ledger", label: "JSONB Audit Log", role: "Proof", x: 616, y: 120, color: "#D4AF5A", detail: "Immutable field-level diffs, actor ID, and client IP recorded on write." },
     ],
     edges: [
       [0, 2],
@@ -659,13 +663,13 @@ export const FORMATIONS: FormationTopology[] = [
     subtitle: "Cross-Boundary Reliability · Observability & MCP Harness",
     invariant: "Correlate raw pod/edge signals with SQL across data stores, ship the upstream fix + regression check, and codify it in 200+ versioned runbooks.",
     nodes: [
-      { id: "n0", label: "GKE / GCP / AWS", role: "Runtime", x: 76, y: 66, color: "#9E6B43", detail: "Sandboxes, arm64 builds, startup hangs, CPU throttling, egress allowlists." },
-      { id: "n1", label: "CF Edge & Gateway", role: "Edge", x: 76, y: 174, color: "#8A2024", detail: "Cloudflare DNS/TLS, network ACLs, LLM gateway routing." },
-      { id: "n2", label: "Grafana Stack", role: "Signals", x: 228, y: 120, color: "#D4AF5A", detail: "Loki logs, VictoriaMetrics, ClickHouse traces correlated in minutes." },
-      { id: "n3", label: "PG / Mongo / BQ", role: "Data SQL", x: 368, y: 62, color: "#F5EFE4", detail: "Direct state verification across PostgreSQL, MongoDB Atlas, and BigQuery." },
-      { id: "n4", label: "MCP 200+ KB", role: "Harness", x: 368, y: 178, color: "#C8281E", detail: "Retrieval-grounded procedure KB + failure-mode taxonomy + HITL gate." },
-      { id: "n5", label: "Upstream Fix", role: "Codebase", x: 510, y: 120, color: "#96191D", detail: "Root cause patched at pinned release rather than one-off symptom Band-Aids." },
-      { id: "n6", label: "Check + Runbook", role: "Lock-In", x: 618, y: 120, color: "#D4AF5A", detail: "Automated regression check & versioned procedure so class does not recur." },
+      { id: "n0", block: "rack", label: "GKE / GCP / AWS", role: "Runtime", x: 76, y: 66, color: "#9E6B43", detail: "Sandboxes, arm64 builds, startup hangs, CPU throttling, egress allowlists." },
+      { id: "n1", block: "gate", label: "CF Edge & Gateway", role: "Edge", x: 76, y: 174, color: "#8A2024", detail: "Cloudflare DNS/TLS, network ACLs, LLM gateway routing." },
+      { id: "n2", block: "signal", label: "Grafana Stack", role: "Signals", x: 228, y: 120, color: "#D4AF5A", detail: "Loki logs, VictoriaMetrics, ClickHouse traces correlated in minutes." },
+      { id: "n3", block: "store", label: "PG / Mongo / BQ", role: "Data SQL", x: 368, y: 62, color: "#F5EFE4", detail: "Direct state verification across PostgreSQL, MongoDB Atlas, and BigQuery." },
+      { id: "n4", block: "core", label: "MCP 200+ KB", role: "Harness", x: 368, y: 178, color: "#C8281E", detail: "Retrieval-grounded procedure KB + failure-mode taxonomy + HITL gate." },
+      { id: "n5", block: "chip", label: "Upstream Fix", role: "Codebase", x: 510, y: 120, color: "#96191D", detail: "Root cause patched at pinned release rather than one-off symptom Band-Aids." },
+      { id: "n6", block: "ledger", label: "Check + Runbook", role: "Lock-In", x: 618, y: 120, color: "#D4AF5A", detail: "Automated regression check & versioned procedure so class does not recur." },
     ],
     edges: [
       [0, 2],

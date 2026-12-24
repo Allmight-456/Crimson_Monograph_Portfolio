@@ -6,7 +6,6 @@ import {
   useMotionTemplate,
   useMotionValue,
   useScroll,
-  useSpring,
   useTransform,
 } from "motion/react";
 import {
@@ -23,6 +22,7 @@ import {
   PerspectiveStageReveal,
   usePrefersReducedMotion,
 } from "@/components/fx/ChapterTransition";
+import { TopologyStage } from "@/components/tactics/TopologyStage";
 import { ArchButton } from "@/components/ui/ArchButton";
 import {
   FORMATIONS,
@@ -48,14 +48,10 @@ export function TacticalArena() {
   );
   const boardScale = useTransform(boardProgress, [0, 1], [0.95, 1]);
 
-  // ±4° 3D cursor perspective tilt + Antique Gold radial sheen on Laptop pointer move
-  const rawTiltX = useMotionValue(0);
-  const rawTiltY = useMotionValue(0);
+  // Antique gold sheen that follows the pointer across the panel
   const rawSheenX = useMotionValue(50);
   const rawSheenY = useMotionValue(50);
 
-  const rotateX = useSpring(rawTiltX, { stiffness: 180, damping: 24 });
-  const rotateY = useSpring(rawTiltY, { stiffness: 180, damping: 24 });
   const sheenBackground = useMotionTemplate`radial-gradient(520px circle at ${rawSheenX}% ${rawSheenY}%, rgba(212, 175, 90, 0.12), transparent 62%)`;
 
   const handleBoardMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -65,15 +61,11 @@ export function TacticalArena() {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
-    rawTiltY.set((nx - 0.5) * 8);
-    rawTiltX.set((0.5 - ny) * 8);
     rawSheenX.set(nx * 100);
     rawSheenY.set(ny * 100);
   };
 
   const handleBoardLeave = () => {
-    rawTiltX.set(0);
-    rawTiltY.set(0);
     rawSheenX.set(50);
     rawSheenY.set(50);
   };
@@ -181,7 +173,7 @@ export function TacticalArena() {
   return (
     <section
       id="systems"
-      className="relative z-10 overflow-x-clip border-t border-gold/40 bg-ink py-10 text-cream shadow-[0_-28px_70px_rgba(0,0,0,0.62)] sm:py-12"
+      className="relative z-10 overflow-x-clip bg-ink pt-16 pb-10 text-cream sm:pt-20 sm:pb-12"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <PerspectiveStageReveal>
@@ -221,7 +213,7 @@ export function TacticalArena() {
                     <span className="italic font-normal text-gold">Topologies</span>
                   </h2>
                 </div>
-                <p className="font-mono text-[10.5px] font-semibold tracking-[0.1em] text-cream/70 uppercase">
+                <p className="hidden font-mono text-[10.5px] font-semibold tracking-[0.1em] text-cream/70 uppercase lg:block">
                   Sweep any vertical column · Click Matchday 4-3-3 to pin pitch
                 </p>
               </div>
@@ -348,10 +340,9 @@ export function TacticalArena() {
 
             <GoldHorizonBeam className="my-3" />
 
-            {/* Scroll-Scrubbed Shoji Clip-Path + 3D Cursor Tilt Vector Topology Board */}
+            {/* The architecture as service blocks on a marble pitch */}
             <div
               ref={boardWrapRef}
-              style={{ perspective: "1200px" }}
               className="mt-2.5"
             >
           <motion.div
@@ -360,9 +351,6 @@ export function TacticalArena() {
             style={{
               clipPath: reducedMotion ? "none" : boardClipPath,
               scale: reducedMotion ? 1 : boardScale,
-              rotateX: reducedMotion ? 0 : rotateX,
-              rotateY: reducedMotion ? 0 : rotateY,
-              transformStyle: "preserve-3d",
             }}
             className="relative border-2 border-gold/45 bg-charcoal p-3 shadow-2xl will-change-transform sm:p-4"
           >
@@ -379,9 +367,15 @@ export function TacticalArena() {
                   ? `MATCHDAY 4-3-3 FALSE NINE LENS — ${formation.title} NODES MAPPED TO HALF-SPACE GEOMETRY`
                   : formation.subtitle}
               </span>
-              <span className="text-gold">HOVER OR CLICK ANY NODE TO INSPECT INVARIANT</span>
+              <span className="text-gold">DRAG TO TURN · PICK A SERVICE TO INSPECT IT</span>
             </div>
 
+            <TopologyStage
+              formation={formation}
+              matchday={matchdayActive}
+              selected={selectedNodeIdx}
+              onSelect={setSelectedNodeIdx}
+              fallback={
             <svg
               viewBox="0 0 700 240"
               className="relative z-10 max-h-[260px] w-full select-none sm:max-h-[295px]"
@@ -550,6 +544,8 @@ export function TacticalArena() {
                 );
               })}
             </svg>
+              }
+            />
 
             <div className="relative z-10 mt-2.5 grid gap-2.5 sm:grid-cols-2">
               <div className="border border-cream/15 bg-ink/70 p-3">

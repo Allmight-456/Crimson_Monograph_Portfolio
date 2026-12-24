@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Layers, Zap } from "lucide-react";
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { ArchButton } from "@/components/ui/ArchButton";
 import { SITE_META } from "@/content/facts";
 
@@ -40,9 +41,15 @@ export function Masthead({
 }: MastheadProps) {
   const isBlueprintPinned = blueprintPinned ?? blueprintOpen;
 
+  const overFilm = useOverFilm();
+
   return (
-    <header className="sticky top-0 z-[60] h-12 border-b border-gold/30 bg-ink/94 text-cream backdrop-blur-md sm:h-14">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
+    <header
+      className={`sticky top-0 z-[60] h-12 border-b text-cream transition-[background-color,border-color] duration-500 sm:h-14 ${
+        overFilm ? "border-transparent bg-transparent" : "border-gold/30 bg-ink/94 backdrop-blur-md"
+      }`}
+    >
+      <div className="mx-auto flex h-full max-w-[1680px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-10">
         <div className="flex min-w-0 items-center gap-3">
           <a
             href="#top"
@@ -195,4 +202,19 @@ export function Masthead({
       </div>
     </header>
   );
+}
+
+/** True while the opening film is still behind the bar, so the bar can stay clear. */
+function useOverFilm() {
+  const [over, setOver] = useState(true);
+  useEffect(() => {
+    const film = document.getElementById("top");
+    if (!film) return;
+    const observer = new IntersectionObserver(([entry]) => setOver(entry?.isIntersecting ?? false), {
+      rootMargin: "-60% 0px 0px 0px",
+    });
+    observer.observe(film);
+    return () => observer.disconnect();
+  }, []);
+  return over;
 }

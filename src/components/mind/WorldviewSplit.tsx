@@ -8,12 +8,10 @@ import {
   Film,
   Network,
   ScrollText,
-  Sparkles,
   Trophy,
 } from "lucide-react";
 import {
   motion,
-  useMotionValueEvent,
   useScroll,
   useTransform,
 } from "motion/react";
@@ -28,12 +26,10 @@ import {
   RenaissanceArchReveal,
   usePrefersReducedMotion,
 } from "@/components/fx/ChapterTransition";
-import { InteractiveHalftone } from "@/components/fx/InteractiveHalftone";
-import { ArchButton } from "@/components/ui/ArchButton";
+import { ChurchStage } from "@/components/mind/ChurchStage";
 import {
   AI_CRAFT_PANEL,
   CULTURAL_LENSES,
-  HALFTONE_MODES,
   SITE_META,
   WORLD_HISTORY_ERAS,
   type CulturalLens,
@@ -499,9 +495,7 @@ function AnimeFootballMotif({
 }
 
 export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
-  const domeStageRef = useRef<HTMLDivElement | null>(null);
   const triptychRef = useRef<HTMLDivElement | null>(null);
-  const palaceScatterRef = useRef<number>(0);
 
   const reduced = usePrefersReducedMotion();
   const isLaptop = useSyncExternalStore(
@@ -510,11 +504,8 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
     getLaptopServer,
   );
 
-  const [shaderIdx, setShaderIdx] = useState(0);
   const [hoveredPlaqueId, setHoveredPlaqueId] = useState<string | null>(null);
   const [activeShoji, setActiveShoji] = useState<0 | 1 | 2>(0);
-
-  const preset = HALFTONE_MODES[shaderIdx] ?? HALFTONE_MODES[0];
 
   const handlePlaqueEnter = (
     id: string,
@@ -531,28 +522,6 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
     if (e.pointerType !== "mouse") return;
     setHoveredPlaqueId((curr) => (curr === id ? null : curr));
   };
-
-  const cycleShader = () => {
-    setShaderIdx((idx) => (idx + 1) % HALFTONE_MODES.length);
-  };
-
-  // Scroll-scrubbed Hagia Sophia dome elevation & halftone particle dispersion
-  const { scrollYProgress: domeProgress } = useScroll({
-    target: domeStageRef,
-    offset: ["start end", "end start"],
-  });
-
-  const domeScale = useTransform(domeProgress, [0, 1], [0.94, 1.07]);
-  const domeTiltX = useTransform(domeProgress, [0, 1], [4, -2]);
-
-  useMotionValueEvent(domeProgress, "change", (latest) => {
-    if (reduced) {
-      palaceScatterRef.current = 0;
-      return;
-    }
-    const distanceFromFocus = Math.max(0, Math.abs(latest - 0.5) - 0.24);
-    palaceScatterRef.current = Math.min(0.28, distanceFromFocus * 1.05);
-  });
 
   // Opposing Laptop 3-column scroll parallax for the 3 Royal / Renaissance plaques
   const { scrollYProgress: triptychProgress } = useScroll({
@@ -603,15 +572,15 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
           <GoldHorizonBeam className="mt-6" />
         </div>
 
-        {/* Illuminated Dotted Hagia Sophia Palace Stage */}
+        {/* Hagia Sophia stage */}
         <div className="mt-8">
           <RenaissanceArchReveal className="overflow-hidden border-2 border-ink bg-oxblood text-cream shadow-2xl">
             {/* Chamber Header: Byzantine Continuity Pulse + Shader Mode Cycle */}
-            <div className="relative z-20 flex flex-col gap-4 border-b border-gold/25 bg-ink/45 px-8 pt-16 pb-5 backdrop-blur-sm sm:px-14 sm:pt-20 sm:pb-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="min-w-0 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10.5px] font-bold tracking-[0.14em] text-gold uppercase">
+            <div className="relative z-20 flex flex-col gap-4 border-b border-gold/25 bg-ink/45 px-8 pt-16 pb-5 text-center backdrop-blur-sm sm:px-14 sm:pt-16 sm:pb-6">
+              <div className="mx-auto max-w-2xl space-y-1.5">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 font-mono text-[10.5px] font-bold tracking-[0.14em] text-gold uppercase">
                   <Compass className="h-3.5 w-3.5 shrink-0 text-gold" />
-                  <span>HAGIA SOPHIA PALACE // {preset.badge}</span>
+                  <span>HAGIA SOPHIA // CONSTANTINOPLE, 537</span>
                   <span className="text-cream/40">·</span>
                   <span className="font-normal text-cream/75">
                     Synced {shelf.updatedAt} ·{" "}
@@ -623,126 +592,20 @@ export function WorldviewSplit({ shelf }: { shelf: ShelfData }) {
                 </p>
               </div>
 
-              <div className="flex shrink-0 items-center">
-                <ArchButton
-                  onClick={cycleShader}
-                  variant="gold"
-                  size="xs"
-                  title="Cycle palace halftone shader mode (or double-click dome)"
-                >
-                  <Sparkles className="h-3 w-3" />
-                  <span>INK: {preset.label}</span>
-                  <span className="opacity-75">· 2×CLICK</span>
-                </ArchButton>
-              </div>
-            </div>
+                          </div>
 
-            {/* Scroll-Scrubbed Dotted Hagia Sophia Dome Canvas + Golden Roman Arch Framing */}
-            <div
-              ref={domeStageRef}
-              style={{ perspective: "1200px" }}
-              className="relative overflow-hidden px-3 pt-4 sm:px-6 sm:pt-6"
-            >
+            {/* The church itself, assembled by scroll */}
+            <div className="relative overflow-hidden">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(124,29,26,0.34)_0%,rgba(78,18,19,0.88)_74%,rgba(18,16,16,0.62)_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,#8E1F1A_0%,#5A1413_52%,#2A0B0B_100%)]"
               />
-
-              {/* Subtle Golden Roman Arch Framing Lines */}
-              <svg
-                viewBox="0 0 1200 480"
-                preserveAspectRatio="xMidYMax meet"
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-60"
-              >
-                <path
-                  d="M 110 472 L 110 250 A 490 490 0 0 1 1090 250 L 1090 472"
-                  fill="none"
-                  stroke="#D4AF5A"
-                  strokeWidth="1.25"
-                  strokeOpacity="0.45"
-                />
-                <path
-                  d="M 190 472 L 190 264 A 410 410 0 0 1 1010 264 L 1010 472"
-                  fill="none"
-                  stroke="#D4AF5A"
-                  strokeWidth="0.9"
-                  strokeDasharray="6 6"
-                  strokeOpacity="0.4"
-                />
-                <line
-                  x1="72"
-                  y1="264"
-                  x2="1128"
-                  y2="264"
-                  stroke="#D4AF5A"
-                  strokeWidth="0.85"
-                  strokeOpacity="0.28"
-                />
-                <line
-                  x1="600"
-                  y1="16"
-                  x2="600"
-                  y2="472"
-                  stroke="#D4AF5A"
-                  strokeWidth="0.8"
-                  strokeDasharray="4 6"
-                  strokeOpacity="0.24"
-                />
-                <rect
-                  x="595"
-                  y="14"
-                  width="10"
-                  height="10"
-                  transform="rotate(45 600 19)"
-                  fill="none"
-                  stroke="#D4AF5A"
-                  strokeWidth="1.15"
-                  strokeOpacity="0.72"
-                />
-                <path
-                  d="M 38 52 L 38 28 L 62 28"
-                  fill="none"
-                  stroke="#D4AF5A"
-                  strokeWidth="1.4"
-                  strokeOpacity="0.55"
-                />
-                <path
-                  d="M 1138 28 L 1162 28 L 1162 52"
-                  fill="none"
-                  stroke="#D4AF5A"
-                  strokeWidth="1.4"
-                  strokeOpacity="0.55"
-                />
-              </svg>
-
-              <motion.div
-                style={
-                  reduced
-                    ? undefined
-                    : {
-                        scale: domeScale,
-                        rotateX: domeTiltX,
-                        transformOrigin: "center center",
-                      }
-                }
-                className="relative z-10 mx-auto h-[320px] w-full max-w-5xl will-change-transform sm:h-[380px] lg:h-[440px]"
-              >
-                <InteractiveHalftone
-                  imageSrc="/art/hagia-sophia-dome.jpg"
-                  dotColor={preset.dotLight}
-                  accentColor={preset.accent}
-                  mode="plate"
-                  shaderMode={preset.id}
-                  scatterRef={palaceScatterRef}
-                  onDoubleClick={cycleShader}
-                  className="cursor-crosshair"
-                />
-              </motion.div>
+              <ChurchStage />
+              <p className="pointer-events-none absolute inset-x-0 top-3 text-center text-[13px] text-cream/70">Drag to turn</p>
             </div>
 
             {/* 3 Royal / Renaissance Interest Plaques inside the lower bays (ALWAYS opacity: 1) */}
-            <div className="relative z-20 -mt-5 px-4 pb-8 sm:-mt-8 sm:px-6 lg:-mt-14 lg:px-8 lg:pb-14">
+            <div className="relative z-20 px-4 pb-8 sm:px-6 lg:-mt-6 lg:px-8 lg:pb-14">
               <div
                 ref={triptychRef}
                 className="grid gap-5 py-4 md:grid-cols-2 lg:grid-cols-3 lg:py-8"

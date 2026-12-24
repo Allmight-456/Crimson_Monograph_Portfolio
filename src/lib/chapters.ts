@@ -6,9 +6,9 @@ export type ChapterMeta = {
 };
 
 export const CHAPTERS = [
-  { id: "top", numeral: "I", label: "Portrait", tag: "Portrait · Halftone" },
+  { id: "top", numeral: "I", label: "Opening", tag: "Opening · The Studio" },
   { id: "systems", numeral: "II", label: "Topologies", tag: "Topologies · 4-3-3" },
-  { id: "work", numeral: "III", label: "Spine Archive", tag: "Spine · 6 Volumes" },
+  { id: "work", numeral: "III", label: "Archive", tag: "Archive · 13 Volumes" },
   { id: "mind", numeral: "IV", label: "Hagia Sophia", tag: "Hagia Sophia · Lenses" },
 ] as const;
 

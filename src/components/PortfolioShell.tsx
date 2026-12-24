@@ -2,16 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { GitHubSnapshot, ShelfData } from "@/content/fallback-snapshot";
+import { BookArchive } from "./archive/BookArchive";
 import { ColophonFooter } from "./career/ColophonFooter";
 import { BlueprintOverlay } from "./chrome/BlueprintOverlay";
 import { CareerDrawer } from "./chrome/CareerDrawer";
 import { ChapterRail } from "./chrome/ChapterRail";
 import { ExecutiveIndexOverlay } from "./chrome/ExecutiveIndexOverlay";
 import { Masthead } from "./chrome/Masthead";
-import { HeroEdition } from "./hero/HeroEdition";
+import { HeroFilm } from "./hero/HeroFilm";
 import { WorldviewSplit } from "./mind/WorldviewSplit";
 import { TacticalArena } from "./tactics/TacticalArena";
-import { VolumesMonograph } from "./volumes/VolumesMonograph";
 
 type PortfolioShellProps = {
   github: GitHubSnapshot;
@@ -253,11 +253,11 @@ export function PortfolioShell({ github, shelf }: PortfolioShellProps) {
       />
 
       <main>
-        <HeroEdition />
+        <HeroFilm />
 
         <TacticalArena />
 
-        <VolumesMonograph github={github} />
+        <BookArchive github={github} />
 
         <WorldviewSplit shelf={shelf} />
 

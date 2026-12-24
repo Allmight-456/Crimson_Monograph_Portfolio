@@ -16,25 +16,34 @@
 
 ---
 
+## Editions
+
+| Edition | Tag | What it is |
+| :--- | :--- | :--- |
+| **3D** (current) | [`v3.0.0-3d`](https://github.com/Allmight-456/Crimson_Monograph_Portfolio/tree/v3.0.0-3d) | Real-time three.js scenes: painted marble bust, paper gallery, service-block topologies, bookshelf, Hagia Sophia |
+| **2D** | [`v2.0.0-2d`](https://github.com/Allmight-456/Crimson_Monograph_Portfolio/tree/v2.0.0-2d) | The original flat edition: halftone portrait, SVG diagrams and static plates |
+
+---
+
 ## Visual Tour *(Click Any Plate to Open Live Site)*
 
 <table>
   <tr>
     <td width="33.3%" valign="top">
       <a href="https://ishan-kumar.netlify.app/" target="_blank" rel="noopener noreferrer">
-        <img src="docs/screenshots/02-topologies.jpg" alt="Chapter II — Production Architecture Topologies & Matchday 4-3-3" width="100%" />
+        <img src="docs/screenshots/02-topologies.jpg" alt="Chapter II — architecture topologies as glowing service blocks on a marble pitch" width="100%" />
       </a>
       <br />
       <strong>Ch II · Architecture Topologies</strong><br />
-      <sub>5-column vertical hover switcher, live DAG inspection &amp; Matchday 4-3-3 pitch lens.</sub>
+      <sub>Each system as service blocks on a marble pitch (databases, gates, locks, racks): drag to turn, pick one, or switch to 4-3-3.</sub>
     </td>
     <td width="33.3%" valign="top">
       <a href="https://ishan-kumar.netlify.app/" target="_blank" rel="noopener noreferrer">
-        <img src="docs/screenshots/03-codebase-spine.jpg" alt="Chapter III — Shipped Codebase Spine" width="100%" />
+        <img src="docs/screenshots/03-codebase-spine.jpg" alt="Chapter III — thirteen repositories as bound volumes" width="100%" />
       </a>
       <br />
-      <strong>Ch III · Codebase Spine</strong><br />
-      <sub>Fixed-height 3D page-turn archive synced with GitHub via hourly ISR.</sub>
+      <strong>Ch III · The Shipped Archive</strong><br />
+      <sub>Thirteen repositories, each with its own cover. Pull a spine and the book opens.</sub>
     </td>
     <td width="33.3%" valign="top">
       <a href="https://ishan-kumar.netlify.app/" target="_blank" rel="noopener noreferrer">
@@ -42,7 +51,7 @@
       </a>
       <br />
       <strong>Ch IV · History, Literature &amp; Craft</strong><br />
-      <sub>Bayer halftone Hagia Sophia, Five Empires skyline &amp; Japanese anime / 4-3-3 plates.</sub>
+      <sub>Hagia Sophia, built in code and assembled course by course as you scroll.</sub>
     </td>
   </tr>
 </table>
@@ -53,11 +62,11 @@
 
 | Chapter | Focus | Key Mechanics |
 | :--- | :--- | :--- |
-| **I · Portrait & Thesis** | AI Engineer identity & core systems positioning | Sticky `132vh` 3D depth-peel stage (GSAP ScrollTrigger + Lenis), mouse-reactive Canvas2D **4×4 Bayer halftone** portrait shader (`Crimson Ink` / `Hinokami Ember` / `Code Glyphs`), opposing parallax layers |
-| **II · Production Architecture Topologies** | Flagship architectures & engineering stack | 5-column full-width vertical hover arena (`Rasputin_Loop`, `Amadeus`, `TicketFlow`, `Emergent Prod RCA`, `Matchday 4-3-3` pitch morph), ±4° 3D cursor tilt, hover/click node inspection, tabbed proof-anchored Stack Observatory |
-| **III · Shipped Codebase Spine** | Live GitHub-synced open-source monograph archive | Equal-width `VOL. 01`–`06` book spine rack with hover-glide selection, 3D `rotateY` page-turn spread (`0px` layout shift), hourly GitHub ISR sync |
-| **IV · Beyond Code — History, Fiction & Craft** | Worldview, historical perspective, anime & AI craft | Expanding curved-window **Renaissance Arch Reveal**, halftone **Hagia Sophia Palace**, custom Five Empires skyline SVG & 3D plaques (Kafka/Dostoevsky, History, Anime × 4-3-3), 3-panel **Shoji Split Stage** |
-| **Chrome & Overlays** | Navigation & structural telemetry | Top Masthead (`EXHIBITION \| TL;DR` brief modal, `ROLES` 3D Renaissance folio drawer, `GitHub`, `CONTACT`, `印 GRID` Blueprint X-Ray Overlay) and magnetic right-edge chapter rail (`I–IV`) |
+| **I · Opening** | Identity and thesis | One continuous camera move over a `520svh` track: a still life around a painted marble bust of Ishan (colour over stone, as Roman workshops did it), a football drawn as a neural network and a book whose pages compute softmax temperature and a KV cache live; then back through a hall hung with ten AI papers, until Chapter II's service blocks rise from the floor. A pre-rendered still covers the load |
+| **II · Production Architecture Topologies** | Flagship architectures and engineering stack | Four systems (`Rasputin_Loop`, `Amadeus`, `TicketFlow`, `Emergent Prod RCA`) as lacquer, brass and light: each service is a shape that says what it does, on a marble pitch with pulsing links; a 4-3-3 view passes a ball along the real edges; tabbed Stack Observatory |
+| **III · The Shipped Archive** | Open-source work, GitHub-synced | Curved shelf of 13 volumes with covers printed at runtime from `src/content/archive.ts`; drag, arrow keys or timeline; the chosen book opens with bending pages; hourly GitHub ISR |
+| **IV · Beyond Code — History, Fiction & Craft** | Worldview, history, anime and AI craft | Procedural 3D **Hagia Sophia** that assembles on scroll and turns on drag, Five Empires skyline, plaques, 3-panel **Shoji Split Stage** |
+| **Chrome & Overlays** | Navigation & structural telemetry | Top Masthead (`EXHIBITION \| TL;DR` one-page brief, `ROLES` sheet, `GitHub`, `CONTACT`, `印 GRID` Blueprint X-Ray Overlay) and magnetic right-edge chapter rail (`I–IV`) |
 
 ---
 
@@ -65,6 +74,7 @@
 
 - **Framework:** Next.js `16.5.3` (App Router, hourly ISR `revalidate = 3600`, `devIndicators: false`)
 - **UI & Typography:** React `19.3`, TypeScript `5.9`, Tailwind CSS v4, `Cormorant Garamond`, `Shippori Mincho`, `Plus Jakarta Sans`, `JetBrains Mono`
+- **3D:** `three` (plain, no wrapper), loaded per chapter as it nears the viewport; pauses off screen, lowers resolution on slow GPUs, respects reduced motion, and falls back to 2D without WebGL. Asset credits: [`public/models/CREDITS.md`](public/models/CREDITS.md)
 - **Motion & Graphics:** `motion` (Framer Motion v15), `gsap` + `ScrollTrigger`, `lenis`, custom Canvas2D Bayer dithering engine
 - **Validation & Tests:** `zod`, `vitest`, `eslint` (`eslint-config-next`)
 
