@@ -6,6 +6,7 @@ import { floorFormation, FORMATION_Z } from "./formation";
 import { buildGallery, FLOOR_Y, hallLights, marbleFloor, redBackdrop, type Gallery } from "./gallery";
 import { lectureBook } from "./lectureBook";
 import { networkBall } from "./networkBall";
+import { spectacles } from "./spectacles";
 import { bookStack, chip, laptop, parchmentRoll, quillAndInk, velvetDrape } from "./props";
 
 /** Camera placed on a cylinder around the target, so moves between shots become orbits. */
@@ -20,16 +21,15 @@ type Shot = {
 
 const SHOTS: Shot[] = [
   { at: 0, angle: 0, radius: 5.9, height: 1.0, target: [0, 0.72, 0], fov: 31 },
-  { at: 0.05, angle: 0, radius: 5.9, height: 1.0, target: [0, 0.72, 0], fov: 31 },
-  { at: 0.23, angle: -0.36, radius: 3.0, height: 1.2, target: [0.62, 1.12, 0], fov: 33 },
-  { at: 0.3, angle: -0.26, radius: 3.05, height: 1.2, target: [0.62, 1.12, 0], fov: 33 },
-  { at: 0.46, angle: 0.22, radius: 11.4, height: 1.5, target: [0, 1.0, 0], fov: 37 },
-  { at: 0.52, angle: 0.12, radius: 12, height: 1.5, target: [0, 1.05, 0], fov: 37 },
-  { at: 0.66, angle: 0, radius: 18.6, height: 1.7, target: [0, 1.3, 0], fov: 43 },
+  { at: 0.03, angle: 0, radius: 5.9, height: 1.0, target: [0, 0.72, 0], fov: 31 },
+  { at: 0.38, angle: 0.07, radius: 11.6, height: 1.45, target: [0, 1.0, 0], fov: 37 },
+  { at: 0.64, angle: 0, radius: 18.6, height: 1.7, target: [0, 1.3, 0], fov: 43 },
   { at: 0.72, angle: 0, radius: 19, height: 1.8, target: [0, 1.3, 0], fov: 43 },
   { at: 0.92, angle: 0, radius: 19.4, height: 4.9, target: [0, FLOOR_Y + 0.2, FORMATION_Z], fov: 34 },
   { at: 1, angle: 0, radius: 19.2, height: 5.2, target: [0, FLOOR_Y + 0.2, FORMATION_Z], fov: 34 },
 ];
+/** Until the hall is hung the camera pulls back no further than this: there is no room behind the desk yet. */
+const HALL_WAIT = 0.04;
 /** The stretch of the film in which Chapter II's services rise from the floor. */
 const RISE = [0.72, 0.95] as const;
 
@@ -199,6 +199,7 @@ export async function mountFilm(
       n.castShadow = n.receiveShadow = true;
     }
   });
+  sculpture.add(spectacles());
   const bust = new THREE.Group();
   sculpture.scale.setScalar(BUST_HEIGHT);
   sculpture.position.y = SOCLE_HEIGHT - 0.03;
@@ -292,6 +293,7 @@ export async function mountFilm(
   let gallery: Gallery | null = null;
   let rehearsal: (() => void) | null = null;
   let level = 0;
+  let unhung = false;
   const openHall = async () => {
     const built = await buildGallery(roughWood, fonts, lite);
     if (signal.aborted) {
@@ -345,7 +347,8 @@ export async function mountFilm(
   };
 
   stage.start(({ dt, time, width, height, pointer }) => {
-    progress = stage.reduced ? getProgress() : damp(progress, getProgress(), 5.5, dt);
+    const goal = gallery || unhung ? getProgress() : Math.min(getProgress(), HALL_WAIT);
+    progress = stage.reduced ? getProgress() : damp(progress, goal, 5.5, dt);
     swayX = damp(swayX, pointer.x, 2.4, dt);
     swayY = damp(swayY, pointer.y, 2.4, dt);
     aim(progress);
@@ -359,10 +362,8 @@ export async function mountFilm(
     hall.update(time, level);
     formation?.update(THREE.MathUtils.clamp((progress - RISE[0]) / (RISE[1] - RISE[0]), 0, 1), time);
     motes.rotation.y = time * 0.012;
-    // He faces the room, with the slightest turn for the close-up.
-    const turn = smooth(0.06, 0.24, progress) * (1 - smooth(0.31, 0.47, progress));
-    bust.rotation.y = swayX * 0.04 + turn * 0.12;
-    flame.material.opacity = (0.85 + Math.sin(time * 1.7) * 0.05) * (1 - turn * 0.8);
+    bust.rotation.y = swayX * 0.04;
+    flame.material.opacity = 0.85 + Math.sin(time * 1.7) * 0.05;
     rehearsal?.();
     rehearsal = null;
     renderer.render(scene, camera);
@@ -375,7 +376,9 @@ export async function mountFilm(
     onFrame({ progress, anchors, canvas: stage.canvas, width, height, time });
   });
   onReady();
-  openHall().catch(() => undefined);
+  openHall().catch(() => {
+    unhung = true;
+  });
 
   return { dispose: release };
 }

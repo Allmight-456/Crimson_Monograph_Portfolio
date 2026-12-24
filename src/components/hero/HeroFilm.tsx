@@ -24,9 +24,9 @@ function windowed(p: number, a: number, b: number, c: number, d: number) {
 }
 
 const ACTS: Array<[number, number, number, number]> = [
-  [-1, -0.5, 0.05, 0.13],
-  [0.16, 0.22, 0.31, 0.36],
-  [0.39, 0.45, 0.53, 0.58],
+  [-1, -0.5, 0.04, 0.11],
+  [0.14, 0.2, 0.29, 0.34],
+  [0.37, 0.43, 0.51, 0.56],
   [0.6, 0.65, 0.71, 0.76],
 ];
 
@@ -36,7 +36,6 @@ export function HeroFilm() {
   const trackRef = useRef<HTMLElement | null>(null);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const actRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const shadeRef = useRef<HTMLDivElement | null>(null);
   const veilRef = useRef<HTMLDivElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const lineRefs = useRef<Array<SVGLineElement | null>>([]);
@@ -69,8 +68,6 @@ export function HeroFilm() {
         node.style.transform = `translate3d(0,${lift.toFixed(1)}px,0)`;
         node.style.visibility = o < 0.01 ? "hidden" : "visible";
       });
-      // The title's ground shade lifts for the close-up, where the caption sits beside him instead.
-      if (shadeRef.current) shadeRef.current.style.opacity = (1 - windowed(p, 0.1, 0.18, 0.36, 0.44)).toFixed(3);
       if (veilRef.current) veilRef.current.style.opacity = Math.max(0, (p - 0.94) / 0.06).toFixed(3);
     };
 
@@ -141,7 +138,7 @@ export function HeroFilm() {
       data-film={status}
       ref={trackRef}
       aria-label={`${SITE_META.name}, ${SITE_META.positioning}`}
-      className={`relative -mt-12 bg-ink text-ivory sm:-mt-14 motion-reduce:h-auto ${unavailable ? "" : "h-[520svh]"}`}
+      className={`relative -mt-12 bg-ink text-ivory sm:-mt-14 motion-reduce:h-auto ${unavailable ? "" : "h-[460svh]"}`}
     >
       <div className="sticky top-0 isolate h-[100svh] min-h-[560px] overflow-hidden bg-scarlet">
         {/* The opening frame, rendered ahead of time so the desk is there before WebGL is */}
@@ -163,7 +160,6 @@ export function HeroFilm() {
         {unavailable && <FlatPortrait scatterRef={scatterRef} />}
 
         <div
-          ref={shadeRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[46%] bg-gradient-to-t from-ink/80 via-ink/35 to-transparent"
         />
@@ -240,14 +236,12 @@ export function HeroFilm() {
 
         {!unavailable && (
           <>
-            {/* II — close on the bust */}
+            {/* II — the desk, drawing away */}
             <div ref={(n) => {
               actRefs.current[1] = n;
-            }} className="film-act bottom-[9%] left-0 px-5 sm:px-10 lg:top-[13%] lg:right-[4vw] lg:bottom-auto lg:left-auto lg:px-0">
-              <p className="film-title text-[clamp(4rem,9.4vw,11rem)]">
-                Builds
-                <br />
-                <em>agents,</em>
+            }} className="film-act inset-x-0 bottom-[6%] px-5 text-center sm:px-10">
+              <p className="film-title text-[clamp(3.4rem,11.5vw,12.5rem)] sm:whitespace-nowrap">
+                Builds <em>agents,</em>
               </p>
             </div>
 
